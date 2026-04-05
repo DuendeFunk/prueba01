@@ -1,0 +1,355 @@
+:root {
+    --bg-color: #1a1a1a;
+    --primary: #FFB300; /* Oro Urbano / Amarillo mostaza pesado */
+    --accent-red: #E60000;
+    --accent-yt: #ff2a2a;
+    --accent-tk: #fff; /* TikTok will use black/white/red/cyan combo */
+    --accent-ig: #fd5949;
+    --accent-mp: #009ee3;
+    --text-main: #f0f0f0;
+    --text-dark: #111111;
+    --border-color: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    /* Fondo estilo pared urbana / textura rústica */
+    background-image: radial-gradient(#222 1px, transparent 1px);
+    background-size: 15px 15px;
+}
+
+/* Efecto Ruido para textura sucio/grunge */
+.noise-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Layout Principal */
+.main-wrapper {
+    width: 100%;
+    max-width: 650px;
+    padding: 3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    z-index: 1;
+}
+
+/* Encabezado */
+.hero-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    position: relative;
+}
+
+/* Detalle visual: cinta adhesiva de fondo */
+.hero-header::before {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 40px;
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--primary),
+        var(--primary) 20px,
+        #000 20px,
+        #000 40px
+    );
+    top: 50%;
+    left: -10%;
+    transform: translateY(-50%) rotate(-3deg);
+    z-index: -1;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.avatar-parallelogram {
+    width: 160px;
+    height: 160px;
+    background: #fff;
+    transform: skewX(-15deg);
+    padding: 6px;
+    border: 4px solid var(--border-color);
+    box-shadow: 8px 8px 0px var(--border-color);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.avatar-parallelogram:hover {
+    transform: skewX(-15deg) scale(1.05) translate(-4px, -4px);
+    box-shadow: 12px 12px 0px var(--primary);
+}
+
+.avatar-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--primary);
+    overflow: hidden;
+    position: relative;
+}
+
+.avatar-inner img {
+    width: 140%;
+    height: 100%;
+    object-fit: cover;
+    transform: skewX(15deg) translateX(-15%);
+    filter: grayscale(20%) contrast(120%) sepia(20%);
+}
+
+.title-container {
+    text-align: center;
+    transform: skewX(-8deg);
+    background: var(--primary);
+    border: 4px solid var(--border-color);
+    padding: 0.5rem 2rem;
+    box-shadow: 6px 6px 0px var(--border-color);
+    margin-top: 1rem;
+    position: relative;
+}
+
+/* Efecto de clavo/tornillo en la placa */
+.title-container::before, .title-container::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    background: #000;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.title-container::before { left: 10px; }
+.title-container::after { right: 10px; }
+
+.glitch-text {
+    font-family: 'Anton', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    line-height: 1;
+    letter-spacing: 2px;
+    transform: skewX(8deg);
+    -webkit-text-stroke: 1px var(--text-dark);
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: #fff;
+    font-weight: 900;
+    transform: skewX(8deg);
+    background: #000;
+    padding: 3px 10px;
+    display: inline-block;
+    margin-top: -10px;
+}
+
+/* Video Frame Estilo Graffiti/Sticker */
+.media-section { width: 100%; position: relative; }
+
+.video-frame-parallelogram {
+    background: #fff;
+    padding: 8px;
+    border: 4px solid var(--border-color);
+    transform: skewX(-5deg);
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
+}
+
+.video-inner {
+    aspect-ratio: 16/9;
+    background: #000;
+    overflow: hidden;
+    border: 2px solid #000;
+}
+
+.video-inner iframe {
+    width: 100%; height: 100%;
+    transform: skewX(5deg) scale(1.05);
+}
+
+/* Botones / Enlaces (Stickers Urbanos) */
+.links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.cyber-btn {
+    appearance: none; border: none; outline: none; background: transparent;
+    text-decoration: none; display: block; width: 100%;
+    cursor: pointer;
+    position: relative;
+    padding: 1.2rem;
+    background: #fff;
+    border: 4px solid var(--border-color);
+    transform: skewX(-15deg);
+    box-shadow: 6px 6px 0px var(--border-color);
+    transition: all 0.2s ease-out;
+    overflow: hidden;
+}
+
+.btn-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transform: skewX(15deg);
+    font-family: 'Anton', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    color: var(--text-dark);
+    position: relative;
+    z-index: 2;
+}
+
+/* Textura halftone / puntos en hover */
+.cyber-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#000 15%, transparent 16%), radial-gradient(#000 15%, transparent 16%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+}
+
+.cyber-btn:hover {
+    transform: skewX(-15deg) translate(-4px, -4px);
+    box-shadow: 10px 10px 0px var(--border-color);
+}
+
+.cyber-btn:hover::before {
+    opacity: 0.15;
+}
+
+.cyber-btn:active {
+    transform: skewX(-15deg) translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--border-color);
+}
+
+/* Reacciones por color (Estilo Street Art) */
+.color-yt { background: var(--accent-yt); }
+.color-yt .btn-inner { color: #fff; -webkit-text-stroke: 1px #000; text-shadow: 3px 3px 0 #000; }
+.color-yt:hover { background: #ff4d4d; }
+
+.color-tk { background: #000; border-color: #fff; box-shadow: 6px 6px 0px var(--accent-tk); }
+.color-tk .btn-inner { color: #fff; text-shadow: -2px -2px 0 #00f2fe, 2px 2px 0 #fe0979; }
+.color-tk:hover { background: #111; box-shadow: 10px 10px 0px #fe0979;}
+.color-tk:active { box-shadow: 2px 2px 0px #00f2fe; }
+
+.color-ig { background: var(--primary); }
+.color-ig .btn-inner { color: #000; }
+.color-ig:hover { background: #ffcc33; }
+
+.color-mp { background: var(--accent-mp); }
+.color-mp .btn-inner { color: #fff; text-shadow: 2px 2px 0 #000; }
+.color-mp:hover { background: #1eb5f4; }
+
+
+/* Footer */
+.cyber-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+.footer-polygon {
+    background: var(--primary);
+    border: 3px solid #000;
+    padding: 0.8rem 2rem;
+    transform: skewX(15deg);
+    text-align: center;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.footer-polygon p {
+    transform: skewX(-15deg);
+    font-size: 0.85rem;
+    color: #000;
+    margin: 0.2rem 0;
+    font-weight: 800;
+}
+
+.footer-polygon a {
+    color: #000;
+    text-decoration: none;
+    border-bottom: 2px solid #000;
+}
+.footer-polygon a:hover {
+    background: #000; color: var(--primary);
+}
+
+/* Toast Hip Hop */
+#cyber-toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #000;
+    color: var(--primary);
+    padding: 1rem 1.5rem;
+    transform: skewX(-15deg);
+    z-index: 1000;
+    border: 4px solid var(--primary);
+    box-shadow: -6px 6px 0px #fff;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast-content {
+    transform: skewX(15deg);
+    font-family: 'Anton', sans-serif;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+
+.toast-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: skewX(-15deg) translateY(50px) !important;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    .title-container h1 { font-size: 2.8rem; }
+    .subtitle { font-size: 0.75rem; letter-spacing: 1px; margin-top: -5px;}
+    .hero-header { gap: 0.5rem; }
+    .avatar-parallelogram { width: 130px; height: 130px;}
+    .hero-header::before { height: 30px; }
+    
+    #cyber-toast { 
+        right: 50%; left: 50%; 
+        transform: translateX(-50%) skewX(-15deg) !important; 
+        width: 85%; 
+        bottom: 1.5rem;
+        text-align: center;
+        justify-content: center;
+        display: flex;
+    }
+    .toast-hidden {
+        transform: translateX(-50%) skewX(-15deg) translateY(50px) !important;
+    }
+}
